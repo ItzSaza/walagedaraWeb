@@ -82,7 +82,7 @@ body{
     width: 100%;
 }
 
-
+/*============================HOME PAGE============================*/
 /* Welcome Section */
 .welcome {
     position: relative;
@@ -209,7 +209,7 @@ body{
   text-transform: uppercase;
 }
 
-
+/*============================SOCIETY PAGE============================*/
 /* ===== SOCIETY CARDS ===== */
 
 .society-section{
@@ -356,7 +356,9 @@ body{
     margin-bottom: 10px;
 }
 
-/* ================= HISTORY ================= */
+
+/* =====================ABOUT US PAGE===================== */
+/* HISTORY*/
 .history {
     max-width: 1100px;
     margin: 50px auto;
@@ -376,7 +378,7 @@ body{
     font-size: 18px;
 }
 
-/* ================= PRINCIPAL ================= */
+/*PRINCIPAL*/
 .principal {
     max-width: 1100px;
     margin: 50px auto;
@@ -406,7 +408,7 @@ body{
     line-height: 1.9;
 }
 
-/* ================= WISE PRINCIPALS ================= */
+/* WISE PRINCIPALS*/
 .wise-principals {
     max-width: 1100px;
     margin: 50px auto;
@@ -428,6 +430,148 @@ body{
     max-width: 450px;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* SECTION HEADS */
+
+.section-heads{
+    text-align: center;
+}
+
+.section-heads h1{
+    font-size: 38px;
+    margin-bottom: 50px;
+    color: var(--main-color);
+}
+
+/* Container */
+.section-heads-container{
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Individual Card */
+.section-head{
+    width: 300px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hover effect */
+.section-head:hover{
+    transform: translateY(-10px);
+}
+
+/* Image */
+.section-head img{
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10%;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Text */
+.section-head h3{
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--main-color);
+}
+
+.section-head h4{
+    font-size: 16px;
+    font-weight: normal;
+    color: #444;
+}
+
+.staff h1{
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 50px;
+    color: var(--main-color);
+}
+.staff img{
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+
+/* ===================== SECTION PAGE ===================== */
+
+.AL-sec{
+    display: flex;
+    justify-content: center;
+    align-items: stretch;   /* makes all boxes equal height */
+    gap: 40px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.AL-sec h1{
+    width: 100%;
+    font-size: 40px;
+    margin-bottom: 40px;
+    color: var(--main-color);
+}
+
+/* Same Size Boxes */
+.art,
+.science,
+.commerce{
+    flex: 1 1 320px;      /* equal flexible width */
+    max-width: 350px;     /* keeps same width */
+    min-height: 5px;    /* forces same height */
+    
+    padding: 30px 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 76, 5, 0.2);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+    display: flex;              /* center content nicely */
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: 0.3s ease;
+}
+
+.art:hover,
+.science:hover,
+.commerce:hover{
+    transform: translateY(-10px);
+}
+
+/* Titles */
+.art h2,
+.science h2,
+.commerce h2{
+    margin-bottom: 18px;
+    font-size: 32px;
+    color: var(--main-color);
+}
+
+/* Subject List */
+.art h3,
+.science h3,
+.commerce h3{
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
 }
 
 /* ================= SPORTS SECTION ================= */
@@ -502,7 +646,7 @@ body{
 header h1 {
     text-align: center;
     margin: 30px 0 15px;
-    color: #0b3c5d;
+    color: var(--main-color);
 }
 
 /* Download Sections */
@@ -515,7 +659,7 @@ header h1 {
 
 .school div {
     background-color: #ffffff;
-    padding: 20px 40px;
+    padding: 30px 50px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     font-weight: bold;
@@ -538,10 +682,11 @@ header h1 {
 }
 
 .gov img {
-    width: 220px;
+    width: 320px;
     height: auto;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
+    border-radius: 12px;
 }
 
 /* Hover Effect */
@@ -561,6 +706,7 @@ header h1 {
     padding: 40px 10%;
     position: relative;
     padding-bottom: 90px;
+    margin-top: auto;
 }
 
 .footer h3 {
@@ -599,6 +745,7 @@ header h1 {
     font-size: 11px;
     color: #aaa;
 }
+
 
 
 
