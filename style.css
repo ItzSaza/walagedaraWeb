@@ -762,6 +762,54 @@ header h1 {
     color: #4caf50;
 }
 
+ /* Responsive */
+        @media (max-width: 900px) {
+            #navbar {
+                padding: 12px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
 
+            body {
+                padding-top: 125px;
+            }
+
+            .navbar {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 70px 18px;
+            }
+
+            .hero-box {
+                padding: 36px 20px;
+            }
+
+            .welcome h3 {
+                letter-spacing: 2px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 260px;
+            }
+
+            .logo span {
+                display: none;
+            }
+
+            .navbar li a {
+                font-size: 14px;
+            }
+        }
 
 
