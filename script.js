@@ -54,5 +54,19 @@ window.addEventListener('scroll', () => {
   }
 });
 
+// Load saved news from localStorage
+document.addEventListener("DOMContentLoaded", function () {
+    const newsTitle = localStorage.getItem("newsTitle");
+    const newsText = localStorage.getItem("newsText");
+
+    if (newsTitle) {
+        document.getElementById("news-title").innerText = newsTitle;
+    }
+
+    if (newsText) {
+        document.getElementById("news-text").innerText = newsText;
+    }
+});
+
 
 

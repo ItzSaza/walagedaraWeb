@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMV Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f4f7f6;
+        }
+
+        .admin-container{
+            width:100%;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .admin-box{
+            width:100%;
+            max-width:450px;
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .admin-box h2{
+            text-align:center;
+            color:#0c3d2d;
+            margin-bottom:20px;
+        }
+
+        .admin-box input,
+        .admin-box textarea{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        .admin-box textarea{
+            min-height:120px;
+            resize:vertical;
+        }
+
+        .admin-box button{
+            width:100%;
+            padding:12px;
+            background:#0c3d2d;
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        .admin-box button:hover{
+            background:#14543f;
+        }
+
+        #editor{
+            display:none;
+        }
+
+        .msg{
+            text-align:center;
+            margin-top:10px;
+            color:green;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <div class="admin-box">
+
+        <div id="loginBox">
+            <h2>Admin Login</h2>
+            <input type="text" id="username" placeholder="Enter username">
+            <input type="password" id="password" placeholder="Enter password">
+            <button onclick="login()">Login</button>
+        </div>
+
+        <div id="editor">
+            <h2>Edit News Section</h2>
+            <input type="text" id="newsTitleInput" placeholder="News title">
+            <textarea id="newsTextInput" placeholder="News description"></textarea>
+            <button onclick="saveNews()">Save News</button>
+            <button onclick="logout()">Logout</button>
+            <div class="msg" id="message"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const adminUser = "admin";
+    const adminPass = "1234";
+
+    function login(){
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if(username === adminUser && password === adminPass){
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("editor").style.display = "block";
+
+            document.getElementById("newsTitleInput").value = localStorage.getItem("newsTitle") || "Annual Sports Day";
+            document.getElementById("newsTextInput").value = localStorage.getItem("newsText") || "Join us for our annual sports day on 15th June 2024.";
+        } else {
+            alert("Invalid username or password");
+        }
+    }
+
+    function saveNews(){
+        const title = document.getElementById("newsTitleInput").value;
+        const text = document.getElementById("newsTextInput").value;
+
+        localStorage.setItem("newsTitle", title);
+        localStorage.setItem("newsText", text);
+
+        document.getElementById("message").innerText = "News updated successfully!";
+    }
+
+    function logout(){
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("editor").style.display = "none";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("message").innerText = "";
+    }
+</script>
+
+</body>
+</html>
