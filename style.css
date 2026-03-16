@@ -72,6 +72,10 @@ section,
 }
 
 /* ===== NAVBAR ===== */
+body.menu-open{
+    overflow:hidden;
+}
+
 #navbar{
     position:fixed;
     top:0;
@@ -104,6 +108,62 @@ section,
     border-radius:1%;
     border:2px solid rgba(255,255,255,0.25);
     box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+
+.menu-toggle{
+    display:none;
+    width:52px;
+    height:52px;
+    border:none;
+    background:rgba(255,255,255,0.10);
+    cursor:pointer;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:6px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,0.14);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 24px rgba(0,0,0,0.14);
+    transition:transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-toggle:hover{
+    transform:translateY(-1px);
+    background:rgba(255,255,255,0.16);
+}
+
+.menu-toggle span{
+    display:block;
+    width:24px;
+    height:2.5px;
+    border-radius:999px;
+    background:var(--white);
+    transition:transform 0.35s ease, opacity 0.25s ease, width 0.25s ease, background 0.25s ease;
+    transform-origin:center;
+}
+
+.menu-toggle span:nth-child(2){
+    width:18px;
+}
+
+.menu-toggle.active{
+    background:rgba(24,179,107,0.18);
+}
+
+.menu-toggle.active span:nth-child(1){
+    transform:translateY(8.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2){
+    opacity:0;
+    transform:scaleX(0);
+}
+
+.menu-toggle.active span:nth-child(3){
+    transform:translateY(-8.5px) rotate(-45deg);
 }
 
 .navbar{
@@ -900,28 +960,84 @@ header > h1{
 
 @media (max-width: 900px){
     :root{
-        --nav-height:auto;
+        --nav-height:84px;
     }
 
     body{
-        padding-top:120px;
+        padding-top:var(--nav-height);
     }
 
     #navbar{
-        height:auto;
+        height:var(--nav-height);
         padding:14px 18px;
-        flex-direction:column;
+        flex-direction:row;
         gap:12px;
     }
 
+    #navbar .logo img{
+        width:52px;
+        height:52px;
+    }
+
+    .menu-toggle{
+        display:flex;
+        flex-shrink:0;
+    }
+
     .navbar{
-        justify-content:center;
-        gap:6px;
+        position:absolute;
+        top:calc(100% + 12px);
+        left:12px;
+        right:12px;
+        width:auto;
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+        padding:12px;
+        background:rgba(8, 28, 21, 0.62);
+        border:1px solid rgba(255,255,255,0.12);
+        border-radius:24px;
+        backdrop-filter:blur(22px);
+        -webkit-backdrop-filter:blur(22px);
+        box-shadow:0 24px 60px rgba(0,0,0,0.25);
+        overflow:hidden;
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+        transform:translateY(-18px) scale(0.96);
+        transform-origin:top center;
+        transition:opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+        max-height:min(70vh, 520px);
+    }
+
+    .navbar.active{
+        opacity:1;
+        visibility:visible;
+        pointer-events:auto;
+        transform:translateY(0) scale(1);
+    }
+
+    .navbar li{
+        width:100%;
     }
 
     .navbar li a{
-        padding:10px 13px;
-        font-size:0.9rem;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        width:100%;
+        padding:14px 16px;
+        border-radius:16px;
+        font-size:0.98rem;
+        background:rgba(255,255,255,0.04);
+        border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .navbar li a:hover,
+    .navbar li a:focus{
+        background:rgba(126,240,176,0.12);
+        color:#eafff2;
+        transform:translateX(2px);
     }
 
     .info-bar{
@@ -957,7 +1073,32 @@ header > h1{
     }
 }
 
+
 @media (max-width: 600px){
+    #navbar{
+        padding:12px 14px;
+    }
+
+    #navbar .logo img{
+        width:48px;
+        height:48px;
+    }
+
+    .menu-toggle{
+        width:48px;
+        height:48px;
+        border-radius:16px;
+    }
+
+    .navbar{
+        left:10px;
+        right:10px;
+        top:calc(100% + 10px);
+        padding:10px;
+        border-radius:20px;
+    }
+
+
     section,
     .history,
     .principal,
