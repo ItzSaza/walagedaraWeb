@@ -80,3 +80,47 @@ window.addEventListener("scroll", function () {
 
     lastScrollTop = scrollTop;
 });
+
+// News slider
+const slider = document.querySelector(".news-slider");
+const track = document.querySelector(".news-track");
+
+let items = document.querySelectorAll(".news-item");
+
+// clone first card
+const firstClone = items[0].cloneNode(true);
+track.appendChild(firstClone);
+
+items = document.querySelectorAll(".news-item");
+
+let nindex = 0;
+let interval;
+
+function slideNews() {
+    nindex++;
+    track.style.transform = `translateX(-${nindex * 100}%)`;
+
+    if (nindex === items.length - 1) {
+        setTimeout(() => {
+            track.style.transition = "none";
+            nindex = 0;
+            track.style.transform = `translateX(0)`;
+            setTimeout(() => {
+                track.style.transition = "transform 0.8s ease-in-out";
+            }, 50);
+        }, 800);
+    }
+}
+
+function startSlider(){
+    interval = setInterval(slideNews, 5000);
+}
+
+function stopSlider(){
+    clearInterval(interval);
+}
+
+startSlider();
+
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);

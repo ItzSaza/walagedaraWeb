@@ -238,7 +238,23 @@ section,
 
 /* ===== NEWS ===== */
 .news{
-    padding:18px 0 10px;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.news-slider{
+    position:relative;
+    width:100%;
+    max-width:700px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:24px;
+}
+
+.news-track{
+    display:flex;
+    transition:transform 0.8s ease-in-out;
+    will-change:transform;
 }
 
 .news h2,
@@ -277,8 +293,11 @@ header h1::after{
 }
 
 .news-item{
-    border-radius:var(--radius);
+    min-width:100%;
+    flex:0 0 100%;
     padding:24px;
+    border-radius:24px;
+    background:#f4f4f4;
 }
 
 .news-item h3{
@@ -286,6 +305,11 @@ header h1::after{
     margin-bottom:8px;
     font-size:1.25rem;
 }
+
+.news-item.active{
+    display:block;
+}
+
 
 /* ===== STATS ===== */
 .stats-section{
@@ -818,7 +842,7 @@ header > h1{
     margin-top:10px;
     padding-top:18px;
     border-top:1px solid rgba(255,255,255,0.12);
-    font-size:0.92rem;
+    font-size:0.72rem;
     font-weight:500;
     color:#d5fbe4;
 }
