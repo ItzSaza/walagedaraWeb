@@ -12,18 +12,20 @@ const welcome = document.getElementById("welcome");
 function changeBackground() {
   if (!welcome) return;
 
-  welcome.style.backgroundImage = `url("${encodeURI(images[index])}")`;
-  welcome.style.backgroundSize = "cover";
-  welcome.style.backgroundPosition = "center";
-  welcome.style.backgroundRepeat = "no-repeat";
+  welcome.classList.add("fade-out");
 
-  index = (index + 1) % images.length;
+  setTimeout(() => {
+    welcome.style.setProperty("--bg-image", `url("${encodeURI(images[index])}")`);
+    welcome.classList.remove("fade-out");
+    index = (index + 1) % images.length;
+  }, 700);
 }
 
-// Run only if welcome section exists
 if (welcome) {
-  changeBackground();
-  setInterval(changeBackground, 8000);
+  welcome.style.setProperty("--bg-image", `url("${encodeURI(images[index])}")`);
+  index = (index + 1) % images.length;
+
+  setInterval(changeBackground, 6000);
 }
 
 // Statistic Counter Animation
